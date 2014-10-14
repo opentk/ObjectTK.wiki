@@ -1,11 +1,10 @@
-### Shader abstraction
-DerpGL provides a base class for shaders which does all the work to get shaders up and running while also simplifying interop with uniforms, vertex attributes, etc.
-Most of OpenGLs newer features are supported, e.g. uniform buffers (UBO), shader storage buffers (SSBO), image load/store, compute shaders, etc.
+### Program and shader object
+DerpGL provides a base class for shader programs which does all the work to get shaders up and running while also simplifying interop with uniforms, vertex attributes, etc.
 ```C#
 [VertexShaderSource("ExampleShader.vs")]
 [FragmentShaderSource("ExampleShader.fs")]
-public class ExampleShader
-    : Shader
+public class ExampleProgram
+    : Program
 {
     [VertexAttrib(3, VertexAttribPointerType.Float)]
     public VertexAttrib InVertex { get; protected set; }
@@ -13,11 +12,11 @@ public class ExampleShader
     public Uniform<Matrix4> ModelViewProjectionMatrix { get; protected set; }
 }
 
-// initialize shader (load sources, create/compile/link shader program, error checking)
-var shader = new ExampleShader();
+// initialize program (create shaders, load and compile shader sources, link program, error checking)
+var program = ProgramFactory.Create<ExampleProgram>();
 ```
 
-### Buffer object abstraction
+### Buffer object
 DerpGL also provides a generic type which encapsulates all the work necessary to set up, update, clear and copy buffer objects.
 
 ```C#
@@ -29,11 +28,19 @@ var vbo = new Buffer<Vector3>();
 vbo.Init(BufferTarget.ArrayBuffer, vertices);
 ```
 
-### Render the buffer using the shader above
-Once the shader type is set up its usage is straight forward and much less error prone than doing all the stuff manually via OpenTK/OpenGL.
+### Vertex array object
+To simplify set up of vertex attributes the vertex array provides methods to bind buffer objects to specific vertex attributes. When called without further arguments the buffer is bound according to parameters specified on the VertexAttribAttribute (3 components of type float in this case).
 ```C#
-shader.Use();
-shader.ModelViewProjectionMatrix.Set(ModelView*Projection);
-shader.InVertex.Bind(vbo);
-GL.DrawArrays(PrimitiveType.Triangles, 0, vbo.ElementCount);
+var vao = new VertexArray();
+vao.Bind();
+vao.BindAttribute(program.InVertex, vbo);
+```
+
+### Render
+Once the program type is set up its usage is straight forward. Activate the program, set any uniforms, bind the vertex array and draw:
+```C#
+program.Use();
+program.ModelViewProjectionMatrix.Set(ModelView*Projection);
+vao.Bind();
+vao.DrawArrays(PrimitiveType.Triangles, vbo.ElementCount);
 ```
