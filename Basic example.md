@@ -1,8 +1,8 @@
 ### Program and shader object
 DerpGL provides a base class for shader programs which does all the work to get shaders up and running while also simplifying interop with uniforms, vertex attributes, etc.
 ```C#
-[VertexShaderSource("ExampleShader.vs")]
-[FragmentShaderSource("ExampleShader.fs")]
+[VertexShaderSource("ExampleShader.Vertex")]
+[FragmentShaderSource("ExampleShader.Fragment")]
 public class ExampleProgram
     : Program
 {
