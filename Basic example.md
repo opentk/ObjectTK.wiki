@@ -1,5 +1,33 @@
 ### Program and shader object
-ObjectTK provides a base class for shader programs which does all the work to get shaders up and running while also simplifying interop with uniforms, vertex attributes, etc.
+ObjectTK provides a base class for shader programs which does all the work to get shaders up and running while also simplifying interop with uniforms, vertex attributes, etc. Also included is functionality similar to GLSW, which enables multiple shaders per file and provides "#include" pre-processing.
+
+The following example uses the #include statement in a rather stupid way, just for demonstration.
+
+```GLSL
+-- Version
+#version 140
+
+-- Vertex
+#include ExampleShader.Version
+in vec3 InPosition;
+uniform mat4 ModelViewProjectionMatrix;
+
+void main()
+{
+    gl_Position = ModelViewProjectionMatrix * vec4(InPosition,1);
+}
+
+-- Fragment
+#include ExampleShader.Version
+out vec4 FragColor;
+
+void main()
+{
+    FragColor = vec4(1);
+}
+```
+
+The corresponding type should look like this:
 ```C#
 [VertexShaderSource("ExampleShader.Vertex")]
 [FragmentShaderSource("ExampleShader.Fragment")]
