@@ -1,5 +1,5 @@
 ### Program and shader object
-DerpGL provides a base class for shader programs which does all the work to get shaders up and running while also simplifying interop with uniforms, vertex attributes, etc.
+ObjectTK provides a base class for shader programs which does all the work to get shaders up and running while also simplifying interop with uniforms, vertex attributes, etc.
 ```C#
 [VertexShaderSource("ExampleShader.Vertex")]
 [FragmentShaderSource("ExampleShader.Fragment")]
@@ -17,7 +17,7 @@ var program = ProgramFactory.Create<ExampleProgram>();
 ```
 
 ### Buffer object
-DerpGL also provides a generic type which encapsulates all the work necessary to set up, update, clear and copy buffer objects.
+ObjectTK also provides a generic type which encapsulates all the work necessary to set up, update, clear and copy buffer objects.
 
 ```C#
 // create some vertices
