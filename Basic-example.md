@@ -35,7 +35,7 @@ public class ExampleProgram
     : Program
 {
     [VertexAttrib(3, VertexAttribPointerType.Float)]
-    public VertexAttrib InVertex { get; protected set; }
+    public VertexAttrib InPosition { get; protected set; }
 
     public Uniform<Matrix4> ModelViewProjectionMatrix { get; protected set; }
 }
@@ -61,7 +61,7 @@ To simplify set up of vertex attributes the vertex array provides methods to bin
 ```C#
 var vao = new VertexArray();
 vao.Bind();
-vao.BindAttribute(program.InVertex, vbo);
+vao.BindAttribute(program.InPosition, vbo);
 ```
 
 ### Render
